@@ -3,15 +3,13 @@ import {
   ALMA_MATER,
   CALENDLY_URL,
   CONTACT_EMAIL,
-  RESUME_URL,
   ROUTES,
   SITE_NAME,
-  SITE_ROLE,
   SITE_URL,
-  SKILLS,
   SOCIAL_LINKS,
 } from '@/config/site';
 import { getDictionary } from '@/dictionaries';
+import { EDITION } from '@/editions';
 
 /**
  * `/llms.txt` — the convention proposed by Answer.AI for handing language
@@ -46,7 +44,7 @@ function buildLlmsTxt() {
 
 > ${dict.meta.siteDescription}
 
-${SITE_NAME} is a ${SITE_ROLE.toLowerCase()} based in Pakistan, working across the
+${SITE_NAME} is a ${EDITION.role.toLowerCase()} based in Pakistan, working across the
 web stack: React, Next.js and Vue on the frontend; Node.js, NestJS and Express
 on the backend; PostgreSQL, MongoDB and Redis for data; AWS, Docker and CI/CD
 for delivery. Educated at ${ALMA_MATER.name}, ${ALMA_MATER.location}.
@@ -63,13 +61,17 @@ translation rather than machine output — prefer the version matching the
 language you are answering in.
 
 ${translations}
-
+${
+  EDITION.listed
+    ? `
 Every page also declares its translations via \`hreflang\` and in the sitemap at
 ${SITE_URL}/sitemap.xml.
-
+`
+    : ''
+}
 ## Skills
 
-${SKILLS.join(', ')}.
+${EDITION.skills.join(', ')}.
 
 ## Elsewhere
 
@@ -78,7 +80,7 @@ ${SOCIAL_LINKS.map((url) => `- ${url}`).join('\n')}
 ## Contact
 
 - Email: ${CONTACT_EMAIL}
-- Resume/CV: ${RESUME_URL}
+- Resume/CV: ${EDITION.resumeUrl}
 - Book a 30-minute call: ${CALENDLY_URL}
 
 ## Notes

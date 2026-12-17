@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localePath, type Locale } from '@/config/i18n';
 import { SITE_URL } from '@/config/site';
+import { EDITION } from '@/editions';
 
 /**
  * hreflang is the part of multilingual SEO that most often ships broken, and it
@@ -27,9 +28,34 @@ export function localeAlternates(path: string) {
   return languages;
 }
 
-/** Canonical always points at the page's own locale — never at the English one. */
-export function canonicalFor(locale: Locale, path: string) {
+/** A page's absolute URL on this deployment, in its own locale — never the English one. */
+export function pageUrl(locale: Locale, path: string) {
   return `${SITE_URL}${localePath(locale, path)}`;
+}
+
+/**
+ * Only the listed build — the primary edition at the main domain — is meant to
+ * be found. A search for the name should lead to one site rather than several
+ * near-copies under different job titles, so every unlisted build asks to be
+ * left out of results entirely.
+ */
+export const ROBOTS: Metadata['robots'] = EDITION.listed
+  ? {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+    }
+  : { index: false, follow: false, googleBot: { index: false, follow: false } };
+
+/**
+ * Canonical and hreflang. An unlisted build declares neither: pointing its
+ * canonical at the main domain would claim two different pages are the same
+ * one, and alongside `noindex` the two signals contradict each other. With
+ * `noindex` alone there is only one thing to conclude.
+ */
+export function alternatesFor(locale: Locale, path: string): Metadata['alternates'] {
+  if (!EDITION.listed) return undefined;
+  return { canonical: pageUrl(locale, path), languages: localeAlternates(path) };
 }
 
 type PageMetaInput = {
@@ -40,19 +66,14 @@ type PageMetaInput = {
 };
 
 export function buildMetadata({ locale, path, title, description }: PageMetaInput): Metadata {
-  const url = canonicalFor(locale, path);
-
   return {
     title,
     description,
-    alternates: {
-      canonical: url,
-      languages: localeAlternates(path),
-    },
+    alternates: alternatesFor(locale, path),
     openGraph: {
       title,
       description,
-      url,
+      url: pageUrl(locale, path),
       locale: LOCALE_META[locale].ogLocale,
       alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => LOCALE_META[l].ogLocale),
     },

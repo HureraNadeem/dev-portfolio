@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/json-ld';
 import { isLocale } from '@/config/i18n';
 import { getDictionary } from '@/dictionaries';
+import { EDITION } from '@/editions';
 import ProjectsView from '@/features/projects/projects-view';
 import { buildMetadata } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structured-data';
@@ -38,7 +39,7 @@ export default async function ProjectsPage({ params }: Props) {
           description: dict.meta.projects.description,
         })}
       />
-      <ProjectsView dict={dict} />
+      <ProjectsView dict={dict} projects={EDITION.projects} />
     </>
   );
 }

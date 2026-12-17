@@ -11,7 +11,8 @@ import ThemeGuard from '@/components/layout/theme-guard';
 import { LOCALES, LOCALE_META, isLocale, type Locale } from '@/config/i18n';
 import { OG_IMAGE, SITE_NAME, SITE_URL } from '@/config/site';
 import { getDictionary } from '@/dictionaries';
-import { localeAlternates } from '@/lib/seo';
+import { EDITION } from '@/editions';
+import { ROBOTS, alternatesFor } from '@/lib/seo';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 
 /**
@@ -43,21 +44,8 @@ export async function generateMetadata({ params }: LayoutParams): Promise<Metada
     applicationName: SITE_NAME,
     authors: [{ name: SITE_NAME, url: SITE_URL }],
     creator: SITE_NAME,
-    keywords: [
-      'Hurera Nadeem',
-      'Full-Stack Developer',
-      'Software Engineer',
-      'React',
-      'Next.js',
-      'Node.js',
-      'TypeScript',
-      'MERN',
-      'Portfolio',
-    ],
-    alternates: {
-      canonical: `${SITE_URL}/${lang}`,
-      languages: localeAlternates('/'),
-    },
+    keywords: EDITION.keywords,
+    alternates: alternatesFor(lang, '/'),
     openGraph: {
       type: 'website',
       siteName: SITE_NAME,
@@ -74,16 +62,7 @@ export async function generateMetadata({ params }: LayoutParams): Promise<Metada
       description: dict.meta.siteDescription,
       images: [OG_IMAGE],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: ROBOTS,
     icons: { icon: '/favicon.ico' },
   };
 }

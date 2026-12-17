@@ -2,6 +2,11 @@
  * Central place for site-wide metadata used by the Metadata API, sitemap,
  * robots and structured data. Override the production URL at build time with
  * `NEXT_PUBLIC_SITE_URL` (e.g. in the hosting provider's env settings).
+ *
+ * It is the URL of whatever is being built: when an edition is built for a host
+ * of its own, `scripts/build.mjs` sets it to that host. How the site pitches
+ * its owner — job title, headline, what leads — is not here but in
+ * `src/editions`, because it differs from one edition to the next.
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hurera.dev').replace(
   /\/$/,
@@ -10,17 +15,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hurera.dev
 
 export const SITE_NAME = 'Hurera Nadeem';
 
-export const SITE_TITLE = 'Hurera Nadeem — Full-Stack Developer';
-
-export const SITE_DESCRIPTION =
-  'Portfolio of Hurera Nadeem, a full-stack software engineer specialising in ' +
-  'React, Next.js, Node.js and cloud-native applications. Explore my experience, ' +
-  'education and projects.';
-
 /** Default social-share image (relative to `SITE_URL`). */
 export const OG_IMAGE = '/assets/images/dp.png';
-
-export const SITE_ROLE = 'Full-Stack Software Engineer';
 
 /** Profiles that establish identity for search and answer engines. */
 export const SOCIAL_LINKS = [
@@ -36,7 +32,10 @@ export const CONTACT_EMAIL = 'muhammadhureran8@gmail.com';
 /** Booking link, offered next to email on the contact page. */
 export const CALENDLY_URL = 'https://calendly.com/iamhurera/30min';
 
-/** Publicly shared CV. Kept here so the button and llms.txt cannot disagree. */
+/**
+ * Publicly shared CV, used unless the edition being built has its own. Read it
+ * through `EDITION.resumeUrl` so the button and llms.txt cannot disagree.
+ */
 export const RESUME_URL =
   'https://drive.google.com/file/d/1gRGEmR_rYKr_leux1vztJTQ_X0Ceq5bN/view?usp=sharing';
 
@@ -46,6 +45,7 @@ export const ALMA_MATER = {
   location: 'Islamabad, Pakistan',
 };
 
+/** In this order unless an edition leads with others; read it through `EDITION.skills`. */
 export const SKILLS = [
   'React',
   'Next.js',

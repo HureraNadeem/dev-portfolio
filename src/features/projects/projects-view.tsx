@@ -27,7 +27,7 @@ import {
   VueJSSVG,
 } from '@/components/icons/tech-logos';
 import Wrapper from '@/components/layout/wrapper';
-import { PROJECTS, type ProjectId } from '@/content/projects';
+import type { Project, ProjectId } from '@/content/projects';
 import type { Dictionary } from '@/dictionaries';
 import ProjectCard from './project-card';
 
@@ -88,7 +88,8 @@ const STACK: Record<ProjectId, { name: string; component: React.JSX.Element }[]>
   ],
 };
 
-function ProjectsView({ dict }: { dict: Dictionary }) {
+/** `projects` arrives already ordered by the edition being built. */
+function ProjectsView({ dict, projects }: { dict: Dictionary; projects: readonly Project[] }) {
   return (
     <>
       <Wrapper>
@@ -121,7 +122,7 @@ function ProjectsView({ dict }: { dict: Dictionary }) {
           {dict.projects.sectionTitle}
         </h2>
         <div className="project-container item-center flex flex-row flex-wrap justify-center gap-[2vw] sm:gap-10 md:gap-10">
-          {PROJECTS.map((project) => (
+          {projects.map((project) => (
             <ProjectCard
               key={project.id}
               name={project.name}

@@ -1,5 +1,6 @@
 import type { ExperienceId } from '@/content/experience';
 import type { ProjectId } from '@/content/projects';
+import type { WhatIDoCardId } from '@/content/what-i-do';
 
 /**
  * The shape every locale must provide in full.
@@ -10,8 +11,6 @@ import type { ProjectId } from '@/content/projects';
  * translation, both for readers and because search engines read untranslated
  * main content as duplicate or thin content.
  */
-
-export type WhatIDoCardId = 'frontend' | 'backend' | 'cloud' | 'ai';
 
 export type PageMeta = {
   title: string;

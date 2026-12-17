@@ -3,14 +3,12 @@ import {
   ALMA_MATER,
   CONTACT_EMAIL,
   OG_IMAGE,
-  RESUME_URL,
   ROUTES,
   SITE_NAME,
-  SITE_ROLE,
   SITE_URL,
-  SKILLS,
   SOCIAL_LINKS,
 } from '@/config/site';
+import { EDITION } from '@/editions';
 
 /**
  * JSON-LD is the one part of a page an answer engine can read without having to
@@ -32,11 +30,11 @@ const person = {
   '@id': PERSON_ID,
   name: SITE_NAME,
   url: SITE_URL,
-  jobTitle: SITE_ROLE,
+  jobTitle: EDITION.role,
   image: `${SITE_URL}${OG_IMAGE}`,
   email: `mailto:${CONTACT_EMAIL}`,
   sameAs: SOCIAL_LINKS,
-  knowsAbout: SKILLS,
+  knowsAbout: EDITION.skills,
   knowsLanguage: LOCALES.map((l) => LOCALE_META[l].htmlLang),
   alumniOf: {
     '@type': 'CollegeOrUniversity',
@@ -44,7 +42,7 @@ const person = {
     url: ALMA_MATER.url,
   },
   nationality: { '@type': 'Country', name: 'Pakistan' },
-  subjectOf: { '@type': 'DigitalDocument', name: 'Resume', url: RESUME_URL },
+  subjectOf: { '@type': 'DigitalDocument', name: 'Resume', url: EDITION.resumeUrl },
 };
 
 /** Sibling locales of a page, so translations are declared rather than inferred. */
@@ -78,7 +76,7 @@ export function homeJsonLd(locale: Locale, description: string) {
         '@type': 'ProfilePage',
         '@id': `${url}#profilepage`,
         url,
-        name: `${SITE_NAME} — ${SITE_ROLE}`,
+        name: `${SITE_NAME} — ${EDITION.role}`,
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': PERSON_ID },
         mainEntity: { '@id': PERSON_ID },

@@ -1,8 +1,8 @@
 'use client';
 
 import Wrapper from '@/components/layout/wrapper';
+import type { WhatIDoCardId } from '@/content/what-i-do';
 import type { Dictionary } from '@/dictionaries';
-import type { WhatIDoCardId } from '@/dictionaries/types';
 import { WhatIDoCard } from './what-i-do-card';
 import {
   ReactSVG,
@@ -127,15 +127,17 @@ const CARD_ART: Record<
   },
 };
 
-const CARD_ORDER: WhatIDoCardId[] = ['frontend', 'backend', 'cloud', 'ai'];
-
-function WhatIDo({ dict }: { dict: Dictionary }) {
+/**
+ * `order` is decided by the edition being built and resolved on the server,
+ * like the copy in `dict`, so this component never sees another edition's.
+ */
+function WhatIDo({ dict, order }: { dict: Dictionary; order: readonly WhatIDoCardId[] }) {
   return (
     <Wrapper>
       <h2 className="primary-heading text-center">{dict.home.whatIDoTitle}</h2>
       <p className="secondary-text text-center">{dict.home.whatIDoLead}</p>
       <p className="secondary-text text-center">{dict.home.whatIDoLead2}</p>
-      {CARD_ORDER.map((id) => (
+      {order.map((id) => (
         <WhatIDoCard
           key={id}
           MainSVG={CARD_ART[id].main}

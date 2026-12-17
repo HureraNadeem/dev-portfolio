@@ -11,7 +11,8 @@ import {
 import ProfilePicture from '@public/assets/images/dp.png';
 import SocialIconBadge from '@/components/ui/social-icon-badge';
 import type { Dictionary } from '@/dictionaries';
-import { CALENDLY_URL, RESUME_URL } from '@/config/site';
+import { CALENDLY_URL } from '@/config/site';
+import { EDITION } from '@/editions';
 
 export default function Greeting({ dict }: { dict: Dictionary }) {
   return (
@@ -64,7 +65,7 @@ export default function Greeting({ dict }: { dict: Dictionary }) {
                   pairing the contact page uses. */}
             <div className="mt-5 flex flex-row flex-wrap items-center gap-3 sm:justify-center md:justify-center">
               <Link
-                href={RESUME_URL}
+                href={EDITION.resumeUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="font-GoogleSans-Regular block max-w-max cursor-pointer rounded-md bg-text-color px-6 py-3 text-center font-sans text-lg font-medium leading-tight tracking-wide text-main-bg-color no-underline transition-transform duration-300 hover:scale-105"
