@@ -10,6 +10,17 @@
   # back to an older default that fails the build.
   NODE_VERSION = "22"
 
+# --- Editions ----------------------------------------------------------------
+# The main domain serves the primary edition. Other editions (src/editions) are
+# served from hosts of their own, listed in the EDITION_HOSTS environment
+# variable — set in the Netlify UI, never here, because this file is public.
+# `npm run build` builds each one separately and writes the rules that route
+# its host to it into out/_redirects (see scripts/build.mjs). Each of those
+# hosts must also be added to this site as a domain alias.
+#
+# Netlify runs out/_redirects before the rules in this file, so everything
+# below only ever applies to the main domain.
+
 # --- Locale routing ----------------------------------------------------------
 # Every page lives under a language prefix (/en, /es, /fr, /ar), so the bare
 # root has nothing to serve. A static export cannot redirect on its own — there

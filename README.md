@@ -56,6 +56,7 @@ src/
   config/i18n.ts            Locales, text direction, path helpers
   content/                  Locale-independent facts (companies, projects, courses)
   dictionaries/             One file per locale + the shared Dictionary type
+  editions/                 One file per edition: copy and ordering laid over the dictionaries
   lib/                      Framework/third-party setup (Font Awesome)
   styles/globals.css        Global stylesheet & @font-face declarations
 ```
@@ -197,7 +198,8 @@ The website is deployed and accessible at [hurera.dev](https://hurera.dev)
 
 The production URL used for canonical tags, Open Graph and the sitemap can be
 overridden at build time with the `NEXT_PUBLIC_SITE_URL` environment variable —
-see `.env.example` for the expected format.
+see `.env.example` for the expected format, and for the other build-time
+variables.
 
 ## Run the project locally
 

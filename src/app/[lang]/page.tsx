@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/json-ld';
 import { isLocale } from '@/config/i18n';
 import { getDictionary } from '@/dictionaries';
+import { EDITION } from '@/editions';
 import Greeting from '@/features/home/greeting';
 import WhatIDo from '@/features/home/what-i-do';
 import { buildMetadata } from '@/lib/seo';
@@ -33,7 +34,7 @@ export default async function Home({ params }: Props) {
     <>
       <JsonLd data={homeJsonLd(lang, dict.meta.siteDescription)} />
       <Greeting dict={dict} />
-      <WhatIDo dict={dict} />
+      <WhatIDo dict={dict} order={EDITION.cards} />
     </>
   );
 }
